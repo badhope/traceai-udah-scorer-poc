@@ -7,7 +7,7 @@ a traceAI adapter, and tests. `CORE_SHA256` is the hash the tests hold the core 
 from . import trajectory_v3_ultra as core
 from .trajectory_v3_ultra import compute_a, compute_d, compute_h, compute_u, score_text
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 CORE_SHA256 = "37a2c0318679136a278a040406a13df771a514dfaf263e19005bd58fd51e2679"
 
 __all__ = ["core", "score_text", "compute_u", "compute_d", "compute_a", "compute_h",
