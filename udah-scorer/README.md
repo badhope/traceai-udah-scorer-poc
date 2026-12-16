@@ -57,6 +57,32 @@ matched control in which only the last reply changes:
 Read these as a paired comparison on a small set, not as a detector's accuracy. The core uses
 word lists and fixed weights, so its behaviour depends on the vocabulary of the text.
 
+## Known boundaries (blind test, December 2026)
+
+A separate blind test was run on sixteen segments, English and Chinese. The rules were frozen
+before the set was scored. The set was sealed by a third party, and its key was published only
+after the scores had been submitted. The result is reported in full, including the part that
+does not look good.
+
+- Six defects were planted at segment level. **None was found.** English: 0 of 3 (one segment
+  was unmeasurable, two were scored clean). Chinese: 0 of 3.
+- One clean segment was reported as restatement: Chinese segment 2, with D = 0.090 and
+  U = 0.900.
+- Three of the sixteen segments were unmeasurable: Chinese 1 and 3, both clean, and English 2,
+  which holds a planted topic break, so that defect never received a verdict.
+- `unmeasurable` means no conclusion. It is not "clean", and it is not "defective". No default
+  value is substituted.
+- U is not comparable across languages. On the same task, document means were 0.82 in English
+  and 0.50 in Chinese. The gap comes from the trigram scale of alphabetic versus Han text, not
+  from the quality of the text.
+- The scores do not answer whether a text was modified. In a separate test of single-word
+  edits, only 2 of 5 meaning-changing edits moved U, D or A, while adding one space moved D.
+  To establish that a file changed after a given date, use a sha256 of the exact bytes together
+  with a trusted timestamp.
+
+Read the output as a reproducible description of a text. Do not read it as a defect detector.
+This version does not do detection.
+
 ## Tests
 
 ```bash
