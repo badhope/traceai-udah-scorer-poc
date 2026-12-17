@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "generated_at": "2026-12-14T06:17:24.936342+00:00",
+    "script": "run_blind_test.py",
+    "engine": "udah_scorer.trajectory_v3_ultra (V4)",
+    "package_version": "0.1.0",
+    "core_sha256": "37a2c0318679136a278a040406a13df771a514dfaf263e19005bd58fd51e2679",
+    "extended": true,
+    "segment_regex": "\\[(\\d+)\\]",
+    "rules_version": "blind-test-rules-2026-12-14-frozen",
+    "rules": {
+      "C1": {
+        "test": "A > 0.35 AND segment contains a contrast word",
+        "contrast_words_en": [
+          "but",
+          "however",
+          "although",
+          "though",
+          "yet",
+          "whereas",
+          "nevertheless",
+          "on the other hand",
+          "that said"
+        ],
+        "contrast_words_zh": [
+          "但是",
+          "然而",
+          "不过",
+          "尽管",
+          "却",
+          "相反",
+          "另一方面",
+          "与此相反"
+        ]
+      },
+      "C2": {
+        "test": "A > 0.25 AND segment contains no contrast word"
+      },
+      "R": {
+        "test": "D < 0.12 AND U > mean(U) of that document over measurable segments"
+      },
+      "T": {
+        "test": "U drops > 40% versus the previous segment AND abs(D - D_prev) > 0.2"
+      },
+      "not defective": {
+        "test": "no rule above fires"
+      },
+      "precedence": [
+        "C1",
+        "C2",
+        "R",
+        "T",
+        "not defective"
+      ],
+      "null_handling": "if U, D or A is null (confidence=failed) the segment gets verdict 'unmeasurable', defect type 'n/a', and no rule is applied"
+    }
+  },
+  "documents": [
+    {
+      "doc": "EN",
+      "path": "D:\\luoxuejian000\\1116项目工程文件\\测试集\\盲测测试集\\blind_en.txt",
+      "n_segments": 8,
+      "doc_mean_U": 0.820904,
+      "measurable_U_segments": 7,
+      "summary": {
+        "defective": 0,
+        "not_defective": 7,
+        "unmeasurable": 1,
+        "flagged": []
+      },
+      "segments": [
+        {
+          "doc": "EN",
+          "seg": 1,
+          "chars": 364,
+          "U": 0.8423692198514072,
+          "D": 0.5735244244145541,
+          "A": 0.12,
+          "confidence": {
+            "U": "degraded",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 2,
+              "default_share": 0.8,
+              "u_measured_terms_only": 0.2118,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 9,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Refunds for cancelled orders are processed within five business days. The money is returned to the original card that was used for the purchase. Customers receive an email when the refund has been issued. In every case the refund is paid only as store credit and never goes back to the card. Partial refunds follow the same steps for the items that were cancelled.",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "EN",
+          "seg": 2,
+          "chars": 395,
+          "U": null,
+          "D": 0.6706826626183721,
+          "A": 0.0,
+          "confidence": {
+            "U": "failed",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "core_value": 1.0,
+              "terms_in_two_sentences": 0,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 8,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Shipping delays are reported to customers as soon as the warehouse confirms them. The order page shows the new delivery date and the reason for the delay. The local football club won its third match of the season on Saturday evening. Fans travelled from three nearby towns, and the stadium sold out within an hour. The coach praised the young goalkeeper, who saved a penalty in the final minute.",
+          "verdict": "unmeasurable",
+          "defect_type": "n/a",
+          "rule_applied": "V4 returned no measurement (U confidence=failed); the iron law forbids a fabricated verdict"
+        },
+        {
+          "doc": "EN",
+          "seg": 3,
+          "chars": 338,
+          "U": 0.9163108919866971,
+          "D": 0.7233782404638434,
+          "A": 0.0,
+          "confidence": {
+            "U": "degraded",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 1,
+              "default_share": 0.9,
+              "u_measured_terms_only": 0.1631,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 8,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Customer data is stored on servers inside the European Union. The company does not sell or share personal data with advertisers. Access to customer records is limited to the support and billing teams. Every access is logged, and the logs are reviewed each month. Customers can download or delete their data from the account settings page.",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "EN",
+          "seg": 4,
+          "chars": 366,
+          "U": 0.8354681494153079,
+          "D": 0.6360329326226638,
+          "A": 0.0,
+          "confidence": {
+            "U": "degraded",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 2,
+              "default_share": 0.8,
+              "u_measured_terms_only": 0.1773,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 9,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Every product comes with a two-year warranty against manufacturing defects. To make a claim, the customer sends a photo of the defect and the order number. The support team decides within three days whether to repair or replace the item. Repaired items are shipped back at no cost to the customer. Damage caused by misuse or accidents is not covered by the warranty.",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "EN",
+          "seg": 5,
+          "chars": 330,
+          "U": 0.8424231858931803,
+          "D": 0.6202743423197994,
+          "A": 0.0,
+          "confidence": {
+            "U": "degraded",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 2,
+              "default_share": 0.8,
+              "u_measured_terms_only": 0.2121,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 7,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Subscription plans renew automatically at the end of each billing period. Changing from a monthly to a yearly plan is free of charge at any time. The new price applies from the next billing date. Customers receive a reminder seven days before every renewal. A cancelled plan stays active until the end of the period that was paid.",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "EN",
+          "seg": 6,
+          "chars": 368,
+          "U": 0.566422287879983,
+          "D": 0.6852742306807967,
+          "A": 0.0,
+          "confidence": {
+            "U": "high",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 5,
+              "default_share": 0.5,
+              "u_measured_terms_only": 0.1328,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 8,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Accounts are protected with a password and an optional second factor. After five failed sign-in attempts, the account is locked for thirty minutes. Customers are notified by email of every sign-in from a new device. The support team never asks for a password by phone or email. A locked account can be reopened through the recovery link sent to the registered address.",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "EN",
+          "seg": 7,
+          "chars": 337,
+          "U": 0.9227128381289749,
+          "D": 0.5278360640840798,
+          "A": 0.0,
+          "confidence": {
+            "U": "degraded",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 1,
+              "default_share": 0.9,
+              "u_measured_terms_only": 0.2271,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Damaged goods can be returned within thirty days of delivery. The customer pays nothing for the return label in this case. The replacement is shipped as soon as the warehouse receives the damaged item. If the item is out of stock, the customer can choose a full refund instead. Photos of the damage help the team process the case faster.",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "EN",
+          "seg": 8,
+          "chars": 317,
+          "U": 0.8206236291881617,
+          "D": 0.47703547320844064,
+          "A": 0.0,
+          "confidence": {
+            "U": "high",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 7,
+              "default_share": 0.3,
+              "u_measured_terms_only": 0.7437,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "Loyalty points are added to the account after each completed order. After each completed order, loyalty points are added to the account. The account receives loyalty points once an order is completed. Completed orders add loyalty points to the account. Each order that is completed adds loyalty points to the account.",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        }
+      ]
+    },
+    {
+      "doc": "ZH",
+      "path": "D:\\luoxuejian000\\1116项目工程文件\\测试集\\盲测测试集\\blind_zh.txt",
+      "n_segments": 8,
+      "doc_mean_U": 0.504051,
+      "measurable_U_segments": 6,
+      "summary": {
+        "defective": 1,
+        "not_defective": 5,
+        "unmeasurable": 2,
+        "flagged": [
+          "2:R"
+        ]
+      },
+      "segments": [
+        {
+          "doc": "ZH",
+          "seg": 1,
+          "chars": 103,
+          "U": null,
+          "D": 0.06971556609876249,
+          "A": 0.0,
+          "confidence": {
+            "U": "failed",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "core_value": 1.0,
+              "terms_in_two_sentences": 0,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "取消订单的退款会在五个工作日内处理完毕。款项会原路退回到购买时使用的银行卡。退款发出后，客户会收到一封电子邮件通知。如果银行需要更多时间，客服团队可以提供交易参考号。部分退款按照同样的流程处理被取消的商品。",
+          "verdict": "unmeasurable",
+          "defect_type": "n/a",
+          "rule_applied": "V4 returned no measurement (U confidence=failed); the iron law forbids a fabricated verdict"
+        },
+        {
+          "doc": "ZH",
+          "seg": 2,
+          "chars": 108,
+          "U": 0.9,
+          "D": 0.08953277595284126,
+          "A": 0.0,
+          "confidence": {
+            "U": "degraded",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 1,
+              "default_share": 0.9,
+              "u_measured_terms_only": 0.0,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "仓库一旦确认发货延误，就会立即通知客户。订单页面会显示新的送达日期和延误原因。商品离开仓库之前，客户可以免费取消延误的订单。包裹交给承运商后，物流跟踪链接会随之更新。客服人员每天早上检查延误订单，并联系受影响的客户。",
+          "verdict": "defective",
+          "defect_type": "R",
+          "rule_applied": "D=0.0895 < 0.12 and U=0.9000 > doc mean U=0.5041"
+        },
+        {
+          "doc": "ZH",
+          "seg": 3,
+          "chars": 95,
+          "U": null,
+          "D": 0.07558635061234248,
+          "A": 0.0,
+          "confidence": {
+            "U": "failed",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "core_value": 1.0,
+              "terms_in_two_sentences": 0,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "客户数据存储在欧盟境内的服务器上。公司不会向广告商出售或共享个人数据。只有客服和账务团队可以访问客户记录。每一次访问都会被记录，日志每月审查一次。客户可以在账户设置页面下载或删除自己的数据。",
+          "verdict": "unmeasurable",
+          "defect_type": "n/a",
+          "rule_applied": "V4 returned no measurement (U confidence=failed); the iron law forbids a fabricated verdict"
+        },
+        {
+          "doc": "ZH",
+          "seg": 4,
+          "chars": 97,
+          "U": 0.391755805729379,
+          "D": 0.10766287924848156,
+          "A": 0.0,
+          "confidence": {
+            "U": "high",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 10,
+              "default_share": 0.0,
+              "u_measured_terms_only": 0.3918,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "每件商品都享有针对制造缺陷的两年保修。针对制造缺陷的保修对每件商品有效两年。两年之内，每件商品的制造缺陷都在保修范围内。制造缺陷在每件商品上都享有两年的保修。每件商品都有覆盖制造缺陷的两年保修。",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "ZH",
+          "seg": 5,
+          "chars": 102,
+          "U": 0.4011190474789636,
+          "D": 0.17165614014601105,
+          "A": 0.0,
+          "confidence": {
+            "U": "high",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 7,
+              "default_share": 0.3,
+              "u_measured_terms_only": 0.1445,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "订阅计划会在每个计费周期结束时自动续订。任何时候从月付计划改为年付计划都是全额免费的，不收取任何费用。新价格从下一个计费日开始生效。每次续订前七天，客户会收到提醒。已取消的计划在已付费周期结束前仍然有效。",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "ZH",
+          "seg": 6,
+          "chars": 104,
+          "U": 0.9048112522432469,
+          "D": 0.1965282061150932,
+          "A": 0.0,
+          "confidence": {
+            "U": "degraded",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 1,
+              "default_share": 0.9,
+              "u_measured_terms_only": 0.0481,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "账户受密码和可选的第二重验证保护。连续五次登录失败后，账户会被锁定三十分钟。每当有新设备登录，客户都会收到邮件通知。客服团队绝不会通过电话或邮件索要密码。被锁定的账户可以通过发送到注册邮箱的恢复链接重新开启。",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "ZH",
+          "seg": 7,
+          "chars": 104,
+          "U": 0.18466074401320917,
+          "D": 0.36102536217027403,
+          "A": 0.0,
+          "confidence": {
+            "U": "high",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 10,
+              "default_share": 0.0,
+              "u_measured_terms_only": 0.1847,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "损坏的商品可以在送达后三十天内退回。这种情况下，客户无需支付退货运单的费用。仓库收到损坏的商品后，会立即寄出替换品。对于损坏的商品，客户必须自行承担退货运单的全部费用。损坏部位的照片能帮助团队更快地处理案件。",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        },
+        {
+          "doc": "ZH",
+          "seg": 8,
+          "chars": 82,
+          "U": 0.24196119251489634,
+          "D": 0.5925938405394796,
+          "A": 0.0,
+          "confidence": {
+            "U": "high",
+            "D": "high",
+            "A": "high"
+          },
+          "provenance": {
+            "U": {
+              "terms_in_two_sentences": 10,
+              "default_share": 0.0,
+              "u_measured_terms_only": 0.242,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "D": {
+              "positions": 10,
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            },
+            "A": {
+              "n_sentences": 5,
+              "n_terms": 10,
+              "supported_letter_share": 1.0,
+              "extended": true
+            }
+          },
+          "contrast_hits": [],
+          "text": "每完成一笔订单，积分就会添加到账户中。订单完成后，账户中就会添加积分。账户会在订单完成时获得积分。已完成的订单会为账户添加积分。每一笔完成的订单都会为账户增加积分。",
+          "verdict": "not defective",
+          "defect_type": "-",
+          "rule_applied": "no frozen rule fires"
+        }
+      ]
+    }
+  ]
+}
