@@ -1,8 +1,8 @@
 {
   "file": "blind_test_rules_v2.md",
-  "content_hash": "0eb335ea60938605803d414994b3fee9d10afddcc138b980a74981261c121166",
+  "content_hash": "62a322eb36b463c5f16bf7714342c35d8445ba51e0cfab8a973e046f436f1ffd",
   "content_hash_definition": "SHA256 of file with SHA256 line removed; UTF‑8; LF",
-  "file_hash": "120c70a2e6b925ceb7fe10c86806b68bcde1b9171a09880584a3c53af1d737c4",
+  "file_hash": "41c56df9b0113953252d61cc2d37a878814b12e512360aec45fc3e86cbc8928d",
   "file_hash_definition": "SHA256 of complete file including SHA256 line",
-  "generated_at_utc": "2026-12-16T07:43:49.206808+00:00"
+  "generated_at_utc": "2026-12-17T04:51:27.106063+00:00"
 }

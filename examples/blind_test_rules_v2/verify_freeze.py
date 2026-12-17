@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import hashlib
 from pathlib import Path
-CONTENT_HASH_EXPECTED = "0eb335ea60938605803d414994b3fee9d10afddcc138b980a74981261c121166"
-FILE_HASH_EXPECTED = "120c70a2e6b925ceb7fe10c86806b68bcde1b9171a09880584a3c53af1d737c4"
+CONTENT_HASH_EXPECTED = "62a322eb36b463c5f16bf7714342c35d8445ba51e0cfab8a973e046f436f1ffd"
+FILE_HASH_EXPECTED = "41c56df9b0113953252d61cc2d37a878814b12e512360aec45fc3e86cbc8928d"
 raw = Path("blind_test_rules_v2.md").read_bytes()
 file_hash = hashlib.sha256(raw).hexdigest()
 lines = raw.decode("utf‑8").split("\n")
