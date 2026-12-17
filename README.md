@@ -80,4 +80,4 @@ python traceai_adapter.py --input <trace_export.json>
 · 李广好 (Guanghao Li)
 · Rastislav Drahoš
 
-李广好在设计和思考过程中使用了AI辅助。所有代码都经过Rastislav逐字逐句人工审核。
+李广好在设计与思考过程中使用了 AI 辅助。Rastislav Drahoš 通过 Pull Request 贡献代码，相关代码由 Claude Code 协助编写。本仓库尚未进行完整的人工代码审查。
