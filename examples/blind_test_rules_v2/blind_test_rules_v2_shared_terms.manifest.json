@@ -1,0 +1,8 @@
+{
+  "file": "blind_test_rules_v2_shared_terms.md",
+  "content_hash": "75a8061d50bfc9111ce6e945e2f9464d1bb4158a0de152c169ddbd3876fb4446",
+  "content_hash_definition": "SHA256 of file with SHA256 line removed; UTF-8; LF",
+  "file_hash": "882ff7aa7ae8edbdfefba9f7ede8e13fe0a16979bb5823687996fcc772715138",
+  "file_hash_definition": "SHA256 of complete file including SHA256 line",
+  "generated_at_utc": "2026-12-18T06:10:18.129746+00:00"
+}
