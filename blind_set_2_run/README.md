@@ -12,7 +12,7 @@ Nothing here has been edited after submission. Each file's sha256 is listed belo
 
 ## Order of events
 
-1. Rules, inputs, scoring script and comparison script were frozen by DanceNitra and their hashes published in issue #6.
+1. The two texts, `answer_key.json`, `compare_v2.py` and `run_frozen.py` were prepared by DanceNitra; the two rule files and `score_blind_v2.py` are mine. All were hashed and published in issue #6 before the run.
 2. These two output files were produced locally with `run_frozen.py` and pushed here.
 3. `prereg_round2_readings.md` was written and pushed here.
 4. Only then is `answer_key.json` expected to be published.
