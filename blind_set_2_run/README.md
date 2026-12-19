@@ -42,4 +42,3 @@ The scoring step involved no human or model judgement. `scores.json` is the outp
 
 `answer_key.json` and `comparison.json` belong to the reconciliation step and will be added only after the key is opened. Until then, nothing in this folder states which rule performed better.
 
-> （注：部分内容由豆包 AI 生成）
