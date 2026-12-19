@@ -28,6 +28,10 @@ The commit timestamps in this folder are the record of that order.
 
 Two independent runs (Windows / Python 3.14.6 and Linux / Python 3.12.11) agree on the second value and disagree on the first. Score-level reproducibility holds; whole-file reproducibility does not, and the only cause is that one path string.
 
+## What the scores are, and are not
+
+The scoring step involved no human or model judgement. `scores.json` is the output of the frozen script applied to the frozen inputs. The only decisions taken before it ran were the rules themselves, and those were written down and hashed beforehand.
+
 ## Environment
 
 - engine `udah-scorer` 0.2.1, `files_sha256 = a0cbc919e8c9e2e1f272af4a10c4c4f723a247c9c68e11e2db15e3d24dd79566`
