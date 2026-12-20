@@ -15,6 +15,21 @@ class Extension(unittest.TestCase):
         out = ML.presplit("Dr. Smith said so. Costs rose! Then what? Fine.")
         self.assertEqual(out, "Dr. Smith said so.\nCosts rose!\nThen what?\nFine.")
 
+    def test_presplit_initialisms_and_no(self):
+        self.assertEqual(ML.presplit("The U.S. economy grew. Next sentence follows."),
+                         "The U.S. economy grew.\nNext sentence follows.")
+        self.assertEqual(ML.presplit("The answer is no. Next sentence follows."),
+                         "The answer is no.\nNext sentence follows.")
+        self.assertEqual(ML.presplit("See No. 5 for details. Next sentence."),
+                         "See No. 5 for details.\nNext sentence.")
+
+    def test_extended_english_capitalised_terms(self):
+        m = measure_text("Museums preserve history. Museums educate the public. Museums attract visitors.",
+                         extended=True)
+        self.assertIsNotNone(m["U"]["value"])
+        self.assertNotEqual(m["U"]["confidence"], "failed")
+        self.assertEqual(m["U"]["provenance"]["n_sentences"], 3)
+
     def test_cyrillic_is_measured_when_extended(self):
         m = measure_text(RU, extended=True)
         self.assertIsNotNone(m["U"]["value"])

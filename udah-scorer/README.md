@@ -6,8 +6,14 @@ Standard library only, Python 3.10 or later, no model calls.
 ## What it computes
 
 The scoring core is `trajectory_v3_ultra.py` by Guanghao Li. This package ships it
-byte-identical to the copy at the root of the repository and only wraps it: a command line, a
+byte-identical to the copy at the root of the repository and wraps it with a command line, a
 traceAI adapter, and tests. `udah verify-core` checks the installed core against its pinned hash.
+
+**0.2.2** fixes English term matching in the core and wrapper (terms were lowercased while
+sentences kept their case, so sentence-initial and proper-noun terms were missed), makes
+`compute_a`'s English phrase pairs case-insensitive, fixes `presplit` around `U.S.`/`No. 5`,
+and adds an `--extended` flag to `udah text` and `udah traceai` (and `measure_text` to the
+package root). Chinese scores are unchanged.
 
 For each assistant turn the core returns four numbers:
 
@@ -28,7 +34,9 @@ pip install udah-scorer
 
 ```bash
 udah text "Rayleigh scattering: shorter wavelengths scatter more."
+udah text --extended "The museum opens at nine. The museum closes at five. The museum is closed on Monday."
 udah traceai trace.json --out turn_scores.csv
+udah traceai --extended trace.json --out turn_scores.csv
 udah cases --input cases.json
 udah verify-core
 ```
@@ -36,9 +44,15 @@ udah verify-core
 From Python:
 
 ```python
-from udah_scorer import score_text
+from udah_scorer import score_text, measure_text
 u, d, a, h = score_text("Rayleigh scattering: shorter wavelengths scatter more.")
+m = measure_text("The museum opens at nine. The museum closes at five.", extended=True)
 ```
+
+`--extended` / `measure_text(..., extended=True)` pre-splits English and Cyrillic sentences and
+adds terms for Cyrillic, Greek and katakana; without it the core's legacy sentence splitter is
+unchanged. The output of `udah text --extended` keeps the same JSON keys (`U`, `D`, `A`, `H`,
+`valid`, `invalid_reasons`); a component that could not be measured is `null`.
 
 `udah traceai` reads a traceAI export (OTLP JSON, a JSON list of spans, or JSONL), groups spans
 by `session.id`, and scores each conversation turn once, even when every request resends the
@@ -82,6 +96,10 @@ does not look good.
 
 Read the output as a reproducible description of a text. Do not read it as a defect detector.
 This version does not do detection.
+
+These historical figures were measured on 0.1.0/0.2.1. Version 0.2.2 fixes English case
+matching, so some English numeric scores differ slightly; the frozen blind set 2 run is
+reproducible only on 0.2.1 (pinned by `run_frozen.py`).
 
 ## Tests
 
