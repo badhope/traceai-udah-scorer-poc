@@ -11,9 +11,17 @@ traceAI adapter, and tests. `udah verify-core` checks the installed core against
 
 **0.2.2** fixes English term matching in the core and wrapper (terms were lowercased while
 sentences kept their case, so sentence-initial and proper-noun terms were missed), makes
-`compute_a`'s English phrase pairs case-insensitive, fixes `presplit` around `U.S.`/`No. 5`,
+`compute_a`'s English phrase pairs case-insensitive, fixes `presplit` around `U.S.`/`p.m.`/`Inc.`/`No. 5`,
 and adds an `--extended` flag to `udah text` and `udah traceai` (and `measure_text` to the
-package root). Chinese scores are unchanged.
+package root).
+
+This is a **rule change**, not a cosmetic fix. In the 842-segment review in
+`examples/pr12_review` (DanceNitra): U changed in 547 segments, D in 696, A in 0, baseline
+verdict in 45, shared-terms verdict in 1. Text without Latin letters keeps its scores, but
+Chinese text containing Latin letters can change (D changed in 253 of 290 Global Voices
+Chinese segments), and English scores change substantially (median U 0.74 → 0.56 on Global
+Voices English). Version 0.2.2 therefore needs its own freeze and new text; the frozen blind
+set 2 run stays on 0.2.1.
 
 For each assistant turn the core returns four numbers:
 
@@ -97,9 +105,10 @@ does not look good.
 Read the output as a reproducible description of a text. Do not read it as a defect detector.
 This version does not do detection.
 
-These historical figures were measured on 0.1.0/0.2.1. Version 0.2.2 fixes English case
-matching, so some English numeric scores differ slightly; the frozen blind set 2 run is
-reproducible only on 0.2.1 (pinned by `run_frozen.py`).
+These historical figures were measured on 0.1.0/0.2.1. Version 0.2.2 changes English term
+matching substantially (median U 0.74 → 0.56 on Global Voices English; see
+`examples/pr12_review`), and Chinese text that contains Latin letters can also change. The
+frozen blind set 2 run is reproducible only on 0.2.1 (pinned by `run_frozen.py`).
 
 ## Tests
 

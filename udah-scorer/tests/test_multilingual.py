@@ -23,6 +23,28 @@ class Extension(unittest.TestCase):
         self.assertEqual(ML.presplit("See No. 5 for details. Next sentence."),
                          "See No. 5 for details.\nNext sentence.")
 
+    def test_presplit_sentence_endings(self):
+        cases = {
+            "The museum closes at 5 p.m. The shop stays open.":
+                "The museum closes at 5 p.m.\nThe shop stays open.",
+            "He moved to the U.S. The family followed.":
+                "He moved to the U.S.\nThe family followed.",
+            "She works at Acme Inc. The office is in Nitra.":
+                "She works at Acme Inc.\nThe office is in Nitra.",
+            "The U.S. economy grew. Prices fell.":
+                "The U.S. economy grew.\nPrices fell.",
+            "We met at 5 p.m. on Friday. Next.":
+                "We met at 5 p.m. on Friday.\nNext.",
+            "Acme Inc. announced the result. Next.":
+                "Acme Inc. announced the result.\nNext.",
+            "The answer is no. The rule stays.":
+                "The answer is no.\nThe rule stays.",
+            "See No. 5 for details. Then stop.":
+                "See No. 5 for details.\nThen stop.",
+        }
+        for text, expected in cases.items():
+            self.assertEqual(ML.presplit(text), expected, text)
+
     def test_extended_english_capitalised_terms(self):
         m = measure_text("Museums preserve history. Museums educate the public. Museums attract visitors.",
                          extended=True)
