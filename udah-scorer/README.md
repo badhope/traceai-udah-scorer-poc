@@ -16,8 +16,9 @@ and adds an `--extended` flag to `udah text` and `udah traceai` (and `measure_te
 package root).
 
 This is a **rule change**, not a cosmetic fix. In the 842-segment review in
-`examples/pr12_review` (DanceNitra): U changed in 547 segments, D in 696, A in 0, baseline
-verdict in 45, shared-terms verdict in 1. Text without Latin letters keeps its scores, but
+`examples/pr12_review` (DanceNitra; `engine_compare_a9fd4c1.json` for commit `a9fd4c1`):
+U changed in 545 segments, D in 696, A in 0, baseline verdict in 45, shared-terms verdict
+in 0. Text without Latin letters keeps its scores, but
 Chinese text containing Latin letters can change (D changed in 253 of 290 Global Voices
 Chinese segments), and English scores change substantially (median U 0.74 → 0.56 on Global
 Voices English). Version 0.2.2 therefore needs its own freeze and new text; the frozen blind
