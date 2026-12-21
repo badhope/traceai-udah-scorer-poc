@@ -30,7 +30,7 @@ The commit timestamps in this folder are the record of that order.
   - `json.dumps(d, ensure_ascii=False, sort_keys=True)` → `c7bf40fbf719da5c9facba5ad238642b511e9a629dc041787b2c9a2ccf709abe`
   - `json.dumps(d, ensure_ascii=False, indent=1) + "\n"` → `909bc5a3472e4c402e9215e78ac76874f68cb50e6d95a464f059baa059480b6b`
 
-Independent runs (Windows / Python 3.14.6, Linux / Python 3.12.11, and a Linux re-run by badhope) agree on both `meta.rule_file`-free values and disagree on the file-level one. Score-level reproducibility holds; whole-file reproducibility does not, and the only cause is that one path string.
+Separate runs (Windows / Python 3.14.6, Linux / Python 3.12.11, and a Linux re-run by badhope) agree on both `meta.rule_file`-free values and disagree on the file-level one. Score-level reproducibility holds; whole-file reproducibility does not, and the only cause is that one path string.
 
 The canonical hash discussed earlier in issue #6, `c7bf40fb...`, is the `sort_keys=True` form; the `indent=1` form gives `909bc5a3...` (not a disagreement in the data).
 
