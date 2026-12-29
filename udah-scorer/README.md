@@ -39,6 +39,8 @@ The scores are diagnostics only. The package gives no advice and generates no te
 pip install udah-scorer
 ```
 
+0.2.2 is not on PyPI yet; install it from this repository: `pip install ./udah-scorer`.
+
 ## Use
 
 ```bash
