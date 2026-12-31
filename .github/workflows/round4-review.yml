@@ -1,0 +1,53 @@
+name: round 4 review
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: DanceNitra/traceai-udah-scorer-poc
+          ref: 0e4ef2fec437f49c4972da3773b783d5df92783d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pinned dependencies
+        run: python -m pip install udah-scorer==0.2.1 py_ecc==8.0.0 mwparserfromhell==0.7.3
+      - name: Check the reviewed files
+        working-directory: examples/round4_chinese
+        run: |
+          printf '%s\n' \
+            '9134588965ea3a7b62f18162defbc3ecc127902dd82e1075f0aa63bf1f60cd87  select_round4.py' \
+            'c02041b5c52cb770abb553cbeac4aed12d04019a2faa71d356ec9392c1fa8d78  score_round4.py' \
+            '5af0ad75e9e3e2c31995dc591774beecdc475751192e1f8e16917c94c03e2422  pools.json' \
+            'e29967fcc9aa2eb2ab71350c3e4c788fd1544dc86d61a0d41813f224c73df1d6  READING.md' \
+            '5f8c36b99e738ab74617ee3b1325c3eaa7c9de68a78cc4842ffa87ebca327bcd  ../round3_selection/select_round3.py' \
+            | sha256sum -c -
+      - name: Select the review articles
+        working-directory: examples/round4_chinese
+        run: python select_round4.py --round 5000000 --pool dev --documents 20 --out dev.json
+      - name: Score rules Z and B
+        working-directory: examples/round4_chinese
+        run: |
+          python score_round4.py dev.json --rule Z --out dev_Z.json
+          python score_round4.py dev.json --rule B --out dev_B.json
+          printf '%s\n' \
+            '088271e4f3a0693a91c1dd4ffad3afb4d3020857989a9499d6b558e8dfc63b45  dev.json' \
+            'cd98729421a4552f8fd147d11e0c75332f2c662e9167f6b62ca7d352cc71154f  dev_Z.json' \
+            'a50881fdfff69a8115a4618578606ebbaf1383e6b043b4281429d4921a255e13  dev_B.json' \
+            | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round4-review
+          path: |
+            examples/round4_chinese/dev.json
+            examples/round4_chinese/dev_Z.json
+            examples/round4_chinese/dev_B.json
